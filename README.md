@@ -1,5 +1,7 @@
 # IR-Sender
 
+> Dieses Projekt wurde mit Unterstützung von Claude (Anthropic) angefertigt.
+
 Infrarot-Proxy für Home Assistant: ein Wemos D1 mini mit ESPHome sendet über IR-LEDs die Befehle, die Home Assistant vorgibt. Welche Geräte gesteuert werden, legen die Infrarot-Integrationen in Home Assistant fest (z. B. „LG Infrared“). Dafür muss der Sender nicht neu geflasht werden.
 
 Die Konfiguration basiert auf `vorlage-d1.yaml` aus [HolliDolli/Vorlage](https://github.com/HolliDolli/Vorlage).
