@@ -9,15 +9,15 @@ Die Konfiguration basiert auf `vorlage-d1.yaml` aus [HolliDolli/Vorlage](https:/
 ## Dateien
 
 - `ir-sender.yaml`: ESPHome-Konfiguration
-- `ir_sender_lochraster_komplett_v3.png`: Plan von der **Bauteilseite**, zum Bestücken
-- `ir_sender_lochraster_loetseite.png`: derselbe Plan von der **Lötseite**, zum Verdrahten
+- `ir_sender_bestueckung_bauteilseite.png`: Plan von der **Bauteilseite**, zum Bestücken
+- `ir_sender_biegeplan_loetseite.png`: Plan von der **Lötseite** mit nummerierter Biege- und Lötreihenfolge
 
 ## Schaltung
 
-D2 (GPIO4) steuert über R3 den Transistor Q1. Dieser schaltet zwei LED-Stränge an 5 V, je zwei LEDs in Reihe mit einem Widerstand:
+D2 (GPIO4) steuert über R3 den Transistor Q1. Dieser schaltet zwei LED-Stränge an 5 V, je zwei LEDs und ein Widerstand in Reihe:
 
 - **vorn:** R1, LED2, LED4 (±27°), bestückt
-- **außen:** R2, LED1, LED3 (±63°), zum Nachrüsten vorgesehen
+- **außen:** LED1, R2, LED3 (±63°), zum Nachrüsten vorgesehen
 
 | Bauteil | Wert | Hinweis |
 |---|---|---|
@@ -25,13 +25,18 @@ D2 (GPIO4) steuert über R3 den Transistor Q1. Dieser schaltet zwei LED-Stränge
 | R1, R2 | 15 Ω | je Strang rund 130 mA Pulsstrom |
 | R3 | 220 Ω | Basiswiderstand |
 | R4 | 10 kΩ | Pulldown, hält Q1 beim Booten aus |
-| Q1 | BC337 (NPN) | flache Seite zu Spalte 5 |
-| C1 | 100 µF / 10 V | Polung beachten |
+| Q1 | BC337 (NPN) | flache Seite zur Reihe J, mittleres Bein (Basis) nach vorn auf H7 biegen |
+| C1 | 100 µF / 10 V | Polung beachten, Beine auf 5 mm spreizen |
 | D1 mini | auf zwei 8-poligen Buchsenleisten | ESP-Modul oben, USB zur Kante |
 
 ## Aufbau
 
-- **Nicht spiegeln:** Bestücken nach dem Plan der Bauteilseite, verdrahten nach dem Plan der Lötseite. Platine über die lange Kante wenden: Spalte 1 bleibt links, Reihe J liegt dann oben. Loch A1 vorher auf beiden Seiten markieren.
+- **Nicht spiegeln:** Bestücken nach dem Plan der Bauteilseite, biegen und löten nach dem Plan der Lötseite. Platine über die lange Kante wenden: Spalte 1 bleibt links, Reihe J liegt dann oben. Loch A1 vorher auf beiden Seiten markieren.
+- **Beine statt Draht:** Jede Verbindung zwischen den Bauteilen ist ein umgebogenes Bein, das an einem Bein des Nachbarn angelötet wird. Die Reihenfolge steht im Biegeplan. Erst nach dem Löten abkneifen.
+- Beine verschiedener Netze liegen auf der Lötseite mindestens 3 mm auseinander (Mitte zu Mitte).
+- Isolierte Drähte gibt es nur zum D1 mini: B9–A24 (5 V), D9–A23 (GND), J11–A20 (D2).
+- Spalte 4 auf der Bauteilseite für R2 frei lassen.
+- Vor dem Löten alles lose stecken und den D1 mini probeweise aufsetzen: R3 (J11) steht nah an dessen Antennenkante.
 - Die LEDs liegen flach am Rand. Beine auf ca. 5,7 mm spreizen und mindestens 3 mm vom Gehäuse entfernt biegen. Der Lochversatz 2:1 ergibt die Winkel von selbst.
 - Die Linsen ragen rund 7,5 mm über die Platinenkante.
 
@@ -39,11 +44,12 @@ D2 (GPIO4) steuert über R3 den Transistor Q1. Dieser schaltet zwei LED-Stränge
 
 Es wird nur dazugelötet, nichts ausgebaut:
 
-1. R2 (15 Ω) in A5–A6
-2. LED1: langes Bein in A4, kurzes in B2
-3. LED3: langes Bein in I2, kurzes in J4
-4. isolierter Draht B2–I2
-5. prüfen, ob die Drähte A4–A5, A6–A10 und H4–J4 vorhanden sind
+1. R2 (15 Ω) liegend auf der Bauteilseite in B4–I4
+2. LED1: langes Bein in A5, kurzes in B3
+3. LED3: langes Bein in I3, kurzes in J5
+4. Beine umbiegen und anlöten: A5 → B7 (R1), B3 → B4 (R2), I3 → I4 (R2), J5 → G6 (Q1 Kollektor)
+
+**Achtung:** Das gilt nur für Platinen nach den aktuellen Plänen. Für eine Platine nach dem alten Plan (v3, Dezember 2026) gelten Pläne und Anleitung aus Commit [`2e5a8be`](https://github.com/HolliDolli/IR-Sender/tree/2e5a8be).
 
 Die Software bleibt unverändert. Der Pulsstrom steigt auf rund 270 mA.
 
